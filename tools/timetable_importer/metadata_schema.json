@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Srem BUS metadata v1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "scheduleVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dateRange": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "end": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "recordCounts": {
+      "type": "object",
+      "properties": {
+        "stops": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "routes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "trips": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stopTimes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "serviceCalendars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "calendarExceptions": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "stops",
+        "routes",
+        "trips",
+        "stopTimes",
+        "serviceCalendars",
+        "calendarExceptions"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "scheduleVersion",
+    "generated",
+    "dateRange",
+    "sources",
+    "sha256",
+    "recordCounts"
+  ],
+  "additionalProperties": false
+}

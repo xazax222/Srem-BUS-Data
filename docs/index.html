@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rozkłady Śrem BUS</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; background: #eef4fa; color: #152b47; }
+    body { margin: 0; padding: 5vh 1rem; }
+    main { max-width: 42rem; margin: auto; padding: clamp(1.25rem, 5vw, 3rem); background: white; border-radius: 1.25rem; }
+    h1 { margin: 0 0 .75rem; font-size: clamp(1.8rem, 5vw, 2.7rem); }
+    p, dd, li { line-height: 1.55; }
+    a { color: #164c92; text-underline-offset: .2em; }
+    dt { font-weight: 650; margin-top: .75rem; }
+    dd { margin: .2rem 0 0; overflow-wrap: anywhere; }
+    ul { padding-inline-start: 1.3rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Rozkłady Śrem BUS</h1>
+    <p id="status" role="status">Przygotowujemy bazę rozkładów. Pliki nie są jeszcze dostępne.</p>
+    <p>Aktualne rozkłady przewoźnika znajdziesz na stronie
+      <a href="https://srem.pl/bezplatna-komunikacja-miejska-w-sremie.html">komunikacji miejskiej w Śremie</a>.
+    </p>
+    <dl id="details" hidden>
+      <dt>Wersja danych</dt><dd id="version"></dd>
+      <dt>Przygotowano</dt><dd id="generated"></dd>
+      <dt>Zakres danych</dt><dd id="range"></dd>
+      <dt>Źródła rozkładu</dt><dd id="sources"></dd>
+    </dl>
+    <section id="files" hidden aria-labelledby="files-title">
+      <h2 id="files-title">Pliki do pobrania</h2>
+      <ul>
+        <li><a href="rozklad.zip">Rozkład ZIP do importu w aplikacji</a></li>
+        <li><a href="metadata.json">Metadane JSON</a></li>
+        <li><a href="timetable.json">Rozkład JSON</a></li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    async function showPublication() {
+      const status = document.getElementById("status");
+      try {
+        const response = await fetch("metadata.json", { cache: "no-cache" });
+        if (response.status === 404) return;
+        if (!response.ok) throw new Error("Nie można odczytać metadanych");
+        const meta = await response.json();
+        if (meta.schemaVersion !== 1 || typeof meta.scheduleVersion !== "string" ||
+            typeof meta.generated !== "string" || typeof meta.dateRange?.start !== "string" ||
+            typeof meta.dateRange?.end !== "string" || !Array.isArray(meta.sources) ||
+            !meta.sources.every(source => typeof source === "string")) {
+          throw new Error("Nieprawidłowe metadane");
+        }
+        document.getElementById("version").textContent = meta.scheduleVersion;
+        document.getElementById("generated").textContent = meta.generated;
+        document.getElementById("range").textContent = meta.dateRange.start + " – " + meta.dateRange.end;
+        const sources = document.createElement("ul");
+        for (const source of meta.sources) {
+          const item = document.createElement("li");
+          item.textContent = source;
+          sources.appendChild(item);
+        }
+        document.getElementById("sources").appendChild(sources);
+        document.getElementById("details").hidden = false;
+        document.getElementById("files").hidden = false;
+        status.textContent = "Rozkład jest dostępny do pobrania.";
+      } catch {
+        status.textContent = "Nie udało się sprawdzić dostępności plików. Skorzystaj ze strony komunikacji miejskiej.";
+      }
+    }
+    showPublication();
+  </script>
+</body>
+</html>
