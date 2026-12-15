@@ -1,0 +1,21 @@
+{
+  "dateRange": {
+    "end": "2027-12-31",
+    "start": "2026-11-23"
+  },
+  "generated": "2026-12-14T10:47:08+00:00",
+  "recordCounts": {
+    "calendarExceptions": 175,
+    "routes": 18,
+    "serviceCalendars": 3,
+    "stopTimes": 1758,
+    "stops": 142,
+    "trips": 98
+  },
+  "scheduleVersion": "2026-11-23-DEVELOPMENT-CANDIDATE-LOCAL-RESTORE",
+  "schemaVersion": 1,
+  "sha256": "a7110d3872dab68f9c981de64f6c5aa0d1ddfcff7341de5cb3e8205412c94a57",
+  "sources": [
+    "Rozk\u0142ad jazdy od 23 listopada 2026.pdf"
+  ]
+}
